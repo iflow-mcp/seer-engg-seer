@@ -1,0 +1,1 @@
+MCP_NO_DB=1,DATABASE_URL=postgresql://test:test@localhost:5432/test

@@ -3,7 +3,7 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "seer"
+name = "iflow-mcp_seer-engg-seer"
 dynamic = ["version"]
 description = "Seer - Self-hostable workflow automation with oversight and cost governance"
 license = "MIT"
@@ -12,7 +12,7 @@ authors = [
   { name = "Lokesh Danu", email = "lokesh@getseer.dev" },
   { name = "Akshay Sharma", email = "akshay@getseer.dev" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "langchain>=1.1.2",
     "langchain-openai>=1.0.2",

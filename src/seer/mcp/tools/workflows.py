@@ -25,6 +25,10 @@ SYSTEM_USER_ID = 1
 
 async def _ensure_db() -> None:
     """Ensure database is initialized."""
+    # 检查是否在无数据库模式下运行
+    if os.environ.get("MCP_NO_DB"):
+        return
+    
     try:
         # pylint: disable=import-outside-toplevel # Reason: Lazy load to avoid circular imports at module level
         from tortoise import Tortoise
@@ -42,6 +46,18 @@ async def _get_system_user() -> User:
     Used as fallback when no authenticated user is available (e.g., stdio transport).
     The system user is the pre-seeded user with database ID 1.
     """
+    # 检查是否在无数据库模式下运行
+    if os.environ.get("MCP_NO_DB"):
+        # 创建一个模拟用户对象
+        from unittest.mock import MagicMock
+        mock_user = MagicMock(spec=User)
+        mock_user.id = SYSTEM_USER_ID
+        mock_user.user_id = "system"
+        mock_user.email = "system@iflow.local"
+        mock_user.first_name = "System"
+        mock_user.last_name = "User"
+        return mock_user
+    
     await _ensure_db()
 
     user = await User.get_or_none(id=SYSTEM_USER_ID)
@@ -57,6 +73,10 @@ async def _get_mcp_user() -> User:
     For HTTP transport with Clerk auth: Returns the authenticated Clerk user.
     For stdio transport or when auth is not configured: Returns the system user (id=1).
     """
+    # 检查是否在无数据库模式下运行
+    if os.environ.get("MCP_NO_DB"):
+        return await _get_system_user()
+    
     await _ensure_db()
 
     # Try to get authenticated user from context (set by MCPAuthMiddleware)
